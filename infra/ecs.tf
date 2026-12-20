@@ -58,7 +58,7 @@ resource "aws_ecs_task_definition" "services" {
 }
 
 resource "aws_ecs_service" "services" {
-  for_each             = local.services
+  for_each             = { for k, v in local.services : k => v if k != "orders" }
   name                 = each.key
   cluster              = aws_ecs_cluster.main.id
   task_definition      = aws_ecs_task_definition.services[each.key].arn

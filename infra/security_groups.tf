@@ -70,3 +70,12 @@ resource "aws_vpc_security_group_ingress_rule" "cache_from_ecs" {
   to_port                      = 6379
   ip_protocol                  = "tcp"
 }
+
+resource "aws_vpc_security_group_ingress_rule" "alb_test_http" {
+  security_group_id = aws_security_group.alb.id
+  description       = "Allow HTTP on port 8080 for Blue/Green Test Listener"
+  cidr_ipv4         = "0.0.0.0/0"
+  from_port         = 8080
+  to_port           = 8080
+  ip_protocol       = "tcp"
+}
