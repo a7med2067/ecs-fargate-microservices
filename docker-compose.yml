@@ -1,0 +1,40 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  auth:
+    build: ./services/auth
+    ports:
+      - "3001:3000"
+    environment:
+      PORT: "3000"
+      REDIS_URL: "redis://redis:6379"
+      AUTH_SECRET: "${AUTH_SECRET:-local-dev-only}"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  notifications:
+    build: ./services/notifications
+    ports:
+      - "3003:3000"
+    environment:
+      PORT: "3000"
+
+  orders:
+    build: ./services/orders
+    ports:
+      - "3002:3000"
+    environment:
+      PORT: "3000"
+      AUTH_URL: "http://auth:3000"
+      NOTIFICATIONS_URL: "http://notifications:3000"
+    depends_on:
+      - auth
+      - notifications
