@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Status** | Accepted |
-| **Date** | 2026-12-20 |
-| **Deciders** | Project author |
+| **Date** | 2026-11-15 |
+| **Deciders** | Ahmed Adel |
 | **Scope** | `orders` service deployment strategy and the CI/CD pipeline |
 
 ---
