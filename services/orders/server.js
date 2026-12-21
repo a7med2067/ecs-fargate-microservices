@@ -27,7 +27,7 @@ app.get('/health', healthHandler);
 app.get('/api/orders/health', healthHandler);
 app.get('/api/orders/ping', (_req, res) => res.json({ service: 'orders', ok: true, servedBy: os.hostname() }));
 
-const VERSION = "v1";
+const VERSION = "v2";
 app.get("/api/orders/version", (req, res) =>
   res.json({ service: "orders", version: VERSION })
 );
