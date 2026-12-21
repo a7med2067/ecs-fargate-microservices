@@ -15,6 +15,7 @@ const healthHandler = (_req, res) => {
   res.status(200).json({
     service: 'orders',
     status: 'ok',
+    
     authTarget: AUTH_URL,
     notificationsTarget: NOTIFICATIONS_URL,
     servedBy: os.hostname(),
@@ -25,6 +26,11 @@ const healthHandler = (_req, res) => {
 app.get('/health', healthHandler);
 app.get('/api/orders/health', healthHandler);
 app.get('/api/orders/ping', (_req, res) => res.json({ service: 'orders', ok: true, servedBy: os.hostname() }));
+
+const VERSION = "v1";
+app.get("/api/orders/version", (req, res) =>
+  res.json({ service: "orders", version: VERSION })
+);
 
 app.get('/api/orders', (_req, res) => {
   res.json({ count: orders.length, servedBy: os.hostname(), orders });
